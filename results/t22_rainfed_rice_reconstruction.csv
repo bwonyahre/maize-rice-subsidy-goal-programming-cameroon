@@ -1,0 +1,8 @@
+variant,rainfed_area_ha,rice_base_t,rice_gain_needed_t,budget_bn,shortfall_maize_t,shortfall_rice_t,rainfed_extension_ha,rainfed_intensified_ha,irrigated_extension_ha,maize_extension_ha,maize_intensified_ha
+central: production base spread by maize area,125204,215101,459899,368.7,0,0,28028,118933,2270,624590,686351
+production base spread equally over the 7 regions,125249,215101,459899,369.96,0,0,29479,115263,2270,623162,695403
+"production base concentrated in 4 regions (Adamawa, Centre, East, West)",120566,215101,459899,368.93,0,0,33490,112248,2270,616809,697122
+"rainfed area 30,000 ha (sector-profile exploited area), by maize area",30000,97688,577312,413.92,0,0,120707,30000,2270,484309,1042936
+"rainfed area 60,000 ha, by maize area",60000,136855,538145,398.99,0,0,90707,60000,2270,529309,925687
+"rainfed area 90,000 ha, by maize area",90000,176023,498977,384.25,0,0,60707,90000,2270,574309,809289
+"rainfed area 180,000 ha, by maize area",180000,293526,381474,354.88,0,0,0,128241,2270,680016,576269

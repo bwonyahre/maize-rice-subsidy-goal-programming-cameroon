@@ -68,14 +68,34 @@ IRRIGATED_REGIONS = {"Far North", "North", "Northwest"}
 RAINFED_REGIONS = [r for r in REGIONS if r not in IRRIGATED_REGIONS]
 
 
-def rice_baseline(y0_irr=4.0):
-    """Returns S_rf, y0 irrigated (scalar) and the 2020 national base used."""
+RF_SCHEMES = {
+    # weights used to spread the rainfed rice area over the seven rainfed regions
+    "maize": None,                                   # proportional to maize area (central)
+    "equal": {r: 1.0 for r in RAINFED_REGIONS},      # same area in each region
+    "four": {"Adamawa": S_m["Adamawa"], "Centre": S_m["Centre"],
+             "East": S_m["East"], "West": S_m["West"]},   # concentrated, illustrative
+}
+
+
+def rice_baseline(y0_irr=4.0, rf_scheme="maize", rf_total_ha=None):
+    """Rainfed rice area by region (ha).
+
+    Central: the 2020 national base minus irrigated production, divided by the regional yield,
+    spread over the seven rainfed regions in proportion to maize area. Alternatives: other
+    spatial keys (rf_scheme) and a fixed national rainfed area (rf_total_ha), in which case
+    the production base follows from the areas and the regional yields."""
     p_irr = sum(S_ir[r] * y0_irr for r in REGIONS)
     p_rf = max(P0_RICE_2020 - p_irr, 0.0)
-    tot = sum(S_m[r] for r in RAINFED_REGIONS)
+    w = RF_SCHEMES[rf_scheme] or {r: S_m[r] for r in RAINFED_REGIONS}
+    tot = sum(w.get(r, 0.0) for r in RAINFED_REGIONS)
     S_rf = {r: 0.0 for r in REGIONS}
-    for r in RAINFED_REGIONS:
-        S_rf[r] = p_rf * S_m[r] / tot / Y0_r[r]
+    if rf_total_ha is not None:
+        for r in RAINFED_REGIONS:
+            S_rf[r] = rf_total_ha * w.get(r, 0.0) / tot
+    else:
+        # production share w_r/tot at regional yield; with scheme "maize" this is the central case
+        for r in RAINFED_REGIONS:
+            S_rf[r] = p_rf * w.get(r, 0.0) / tot / Y0_r[r]
     return S_rf
 
 
@@ -103,6 +123,8 @@ DEFAULTS = dict(
     rho_r=None,          # overrides rho for rice only (None = use rho)
     ceil_factor=1.0,     # multiplier on every ceiling yield
     y0_irr=4.0,          # baseline yield of irrigated schemes (assumption)
+    rf_scheme="maize",   # spatial key of the reconstructed rainfed rice area
+    rf_total_ha=None,    # fixed national rainfed rice area (None = derived from the 2020 base)
     irr_ext="unexploited",
     offseason=False,
     base_shift_m=0.0, base_shift_r=0.0,
@@ -129,7 +151,7 @@ def _layout():
 
 def _model(p):
     idx = _layout(); n = idx["n"]
-    S_rf = rice_baseline(p["y0_irr"])
+    S_rf = rice_baseline(p["y0_irr"], p["rf_scheme"], p["rf_total_ha"])
     S = {"m": S_m, "rf": S_rf, "ir": S_ir}
     Y0 = {"m": Y0_m, "rf": Y0_r, "ir": {r: p["y0_irr"] for r in REGIONS}}
     Y1 = {"m": {r: Y1_m[r] * p["ceil_factor"] for r in REGIONS},

@@ -1,0 +1,71 @@
+variant,region,rainfed_rice_area_ha,maize_x,maize_e,rainfed_x,rainfed_e,irrigated_x,irrigated_e
+central: production base spread by maize area,Adamawa,6271,38634,36654,0,0,0,0
+central: production base spread by maize area,Centre,24531,129938,77234,24531,0,0,0
+central: production base spread by maize area,East,16754,87144,51949,16754,0,0,0
+central: production base spread by maize area,Far North,0,0,55223,0,28028,12500,500
+central: production base spread by maize area,Littoral,18445,0,53673,18445,0,0,0
+central: production base spread by maize area,North,0,0,105943,0,0,600,0
+central: production base spread by maize area,Northwest,0,56453,27222,0,0,1530,1770
+central: production base spread by maize area,West,43342,279217,161280,43342,0,0,0
+central: production base spread by maize area,South,8554,53473,31013,8554,0,0,0
+central: production base spread by maize area,Southwest,7307,41492,24399,7307,0,0,0
+production base spread equally over the 7 regions,Adamawa,9986,47686,38512,0,0,0,0
+production base spread equally over the 7 regions,Centre,20152,129938,75045,20152,0,0,0
+production base spread equally over the 7 regions,East,20522,87144,53833,20522,0,0,0
+production base spread equally over the 7 regions,Far North,0,0,53772,0,29479,12500,500
+production base spread equally over the 7 regions,Littoral,22147,0,55524,22147,0,0,0
+production base spread equally over the 7 regions,North,0,0,105943,0,0,600,0
+production base spread equally over the 7 regions,Northwest,0,56453,27222,0,0,1530,1770
+production base spread equally over the 7 regions,West,16569,279217,147893,16569,0,0,0
+production base spread equally over the 7 regions,South,17075,53473,35274,17075,0,0,0
+production base spread equally over the 7 regions,Southwest,18797,41492,30145,18797,0,0,0
+"production base concentrated in 4 regions (Adamawa, Centre, East, West)",Adamawa,8318,49405,37678,0,0,0,0
+"production base concentrated in 4 regions (Adamawa, Centre, East, West)",Centre,32538,129938,81238,32538,0,0,0
+"production base concentrated in 4 regions (Adamawa, Centre, East, West)",East,22222,87144,54683,22222,0,0,0
+"production base concentrated in 4 regions (Adamawa, Centre, East, West)",Far North,0,0,83251,0,0,12500,500
+"production base concentrated in 4 regions (Adamawa, Centre, East, West)",Littoral,0,0,44450,0,0,0,0
+"production base concentrated in 4 regions (Adamawa, Centre, East, West)",North,0,0,72453,0,33490,600,0
+"production base concentrated in 4 regions (Adamawa, Centre, East, West)",Northwest,0,56453,27222,0,0,1530,1770
+"production base concentrated in 4 regions (Adamawa, Centre, East, West)",West,57488,279217,168353,57488,0,0,0
+"production base concentrated in 4 regions (Adamawa, Centre, East, West)",South,0,53473,26736,0,0,0,0
+"production base concentrated in 4 regions (Adamawa, Centre, East, West)",Southwest,0,41492,20746,0,0,0,0
+"rainfed area 30,000 ha (sector-profile exploited area), by maize area",Adamawa,2692,67037,34864,2692,0,0,0
+"rainfed area 30,000 ha (sector-profile exploited area), by maize area",Centre,5217,129938,67577,5217,0,0,0
+"rainfed area 30,000 ha (sector-profile exploited area), by maize area",East,3499,87144,45321,3499,0,0,0
+"rainfed area 30,000 ha (sector-profile exploited area), by maize area",Far North,0,155002,0,0,83251,12500,500
+"rainfed area 30,000 ha (sector-profile exploited area), by maize area",Littoral,3569,0,8779,3569,37456,0,0
+"rainfed area 30,000 ha (sector-profile exploited area), by maize area",North,0,173180,105943,0,0,600,0
+"rainfed area 30,000 ha (sector-profile exploited area), by maize area",Northwest,0,56453,27222,0,0,1530,1770
+"rainfed area 30,000 ha (sector-profile exploited area), by maize area",West,11211,279217,145214,11211,0,0,0
+"rainfed area 30,000 ha (sector-profile exploited area), by maize area",South,2147,53473,27810,2147,0,0,0
+"rainfed area 30,000 ha (sector-profile exploited area), by maize area",Southwest,1666,41492,21579,1666,0,0,0
+"rainfed area 60,000 ha, by maize area",Adamawa,5383,67037,36210,5383,0,0,0
+"rainfed area 60,000 ha, by maize area",Centre,10434,129938,70186,10434,0,0,0
+"rainfed area 60,000 ha, by maize area",East,6998,87144,47071,6998,0,0,0
+"rainfed area 60,000 ha, by maize area",Far North,0,155002,0,0,83251,12500,500
+"rainfed area 60,000 ha, by maize area",Littoral,7139,0,40564,7139,7456,0,0
+"rainfed area 60,000 ha, by maize area",North,0,55931,105943,0,0,600,0
+"rainfed area 60,000 ha, by maize area",Northwest,0,56453,27222,0,0,1530,1770
+"rainfed area 60,000 ha, by maize area",West,22421,279217,150819,22421,0,0,0
+"rainfed area 60,000 ha, by maize area",South,4294,53473,28883,4294,0,0,0
+"rainfed area 60,000 ha, by maize area",Southwest,3332,41492,22412,3332,0,0,0
+"rainfed area 90,000 ha, by maize area",Adamawa,8075,67037,37556,8075,0,0,0
+"rainfed area 90,000 ha, by maize area",Centre,15651,129938,72794,15651,0,0,0
+"rainfed area 90,000 ha, by maize area",East,10496,87144,48820,10496,0,0,0
+"rainfed area 90,000 ha, by maize area",Far North,0,94535,22544,0,60707,12500,500
+"rainfed area 90,000 ha, by maize area",Littoral,10708,0,49804,10708,0,0,0
+"rainfed area 90,000 ha, by maize area",North,0,0,105943,0,0,600,0
+"rainfed area 90,000 ha, by maize area",Northwest,0,56453,27222,0,0,1530,1770
+"rainfed area 90,000 ha, by maize area",West,33632,279217,156424,33632,0,0,0
+"rainfed area 90,000 ha, by maize area",South,6441,53473,29957,6441,0,0,0
+"rainfed area 90,000 ha, by maize area",Southwest,4998,41492,23245,4998,0,0,0
+"rainfed area 180,000 ha, by maize area",Adamawa,16149,0,41593,0,0,0,0
+"rainfed area 180,000 ha, by maize area",Centre,31302,129938,80620,31302,0,0,0
+"rainfed area 180,000 ha, by maize area",East,20993,87144,54068,20993,0,0,0
+"rainfed area 180,000 ha, by maize area",Far North,0,0,83251,0,0,12500,500
+"rainfed area 180,000 ha, by maize area",Littoral,21416,0,55158,21416,0,0,0
+"rainfed area 180,000 ha, by maize area",North,0,0,105943,0,0,600,0
+"rainfed area 180,000 ha, by maize area",Northwest,0,56453,27222,0,0,1530,1770
+"rainfed area 180,000 ha, by maize area",West,67263,279217,173240,31653,0,0,0
+"rainfed area 180,000 ha, by maize area",South,12882,23517,33177,12882,0,0,0
+"rainfed area 180,000 ha, by maize area",Southwest,9995,0,25744,9995,0,0,0

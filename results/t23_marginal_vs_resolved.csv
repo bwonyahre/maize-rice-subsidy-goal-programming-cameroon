@@ -1,0 +1,11 @@
+scenario,target_changed,targets_attained,stage2_dual_fcfa_per_t,resolved_cost_fcfa_per_t_up,resolved_cost_fcfa_per_t_down,maize_shortfall_change_t_per_t_up,rice_shortfall_change_t_per_t_up
+"central 80/90, beta 0.5",maize,True,131140,131140,131140,0.0,0.0
+"central 80/90, beta 0.5",rice,True,112307,112307,112307,0.0,0.0
+beta 0.75,maize,True,83293,83293,83293,0.0,0.0
+beta 0.75,rice,True,67650,67650,67650,0.0,0.0
+separate land,maize,True,155729,155729,155729,0.0,0.0
+separate land,rice,True,73918,74715,73918,0.0,0.0
+"official 100/100, beta 0.5 (maize shortfall)",maize,False,n/a (shortfall),0,0,1.0,0.0
+"official 100/100, beta 0.5 (maize shortfall)",rice,False,n/a (shortfall),-10090,-10090,0.933,0.0
+"80/90, beta 0.25 (maize shortfall)",maize,False,n/a (shortfall),0,0,1.0,0.0
+"80/90, beta 0.25 (maize shortfall)",rice,False,n/a (shortfall),-10090,-10090,0.933,0.0

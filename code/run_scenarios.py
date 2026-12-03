@@ -283,6 +283,69 @@ for kmult in (1, 2, 3):
     rows.append({"shock_amplification": kmult, "worst_year_maize_t": round(min(prod)), "pct_of_target_worst_year": round(100 * min(prod) / T_M, 1)})
 save(pd.DataFrame(rows), "t21b_deterministic_plan_under_shocks.csv")
 
+# ---- t22 alternative reconstructions of the rainfed rice area --------------------------------------------
+variants = [
+    ("central: production base spread by maize area", {}),
+    ("production base spread equally over the 7 regions", {"rf_scheme": "equal"}),
+    ("production base concentrated in 4 regions (Adamawa, Centre, East, West)", {"rf_scheme": "four"}),
+    ("rainfed area 30,000 ha (sector-profile exploited area), by maize area", {"rf_total_ha": 30_000}),
+    ("rainfed area 60,000 ha, by maize area", {"rf_total_ha": 60_000}),
+    ("rainfed area 90,000 ha, by maize area", {"rf_total_ha": 90_000}),
+    ("rainfed area 180,000 ha, by maize area", {"rf_total_ha": 180_000}),
+]
+rows, reg_rows = [], []
+cen22 = g.solve()
+for lab, kw in variants:
+    r = g.solve(**kw)
+    S_rf = r["S_rf"]
+    rows.append({"variant": lab, "rainfed_area_ha": round(sum(S_rf.values())), "rice_base_t": round(r["base_r"]),
+                 "rice_gain_needed_t": round(r["gain_r_t"]), "budget_bn": bn(r["total_cost_fcfa"]),
+                 "shortfall_maize_t": clean(r["shortfall_m_t"]), "shortfall_rice_t": clean(r["shortfall_r_t"]),
+                 "rainfed_extension_ha": round(sum(r["e_rf"].values())),
+                 "rainfed_intensified_ha": round(sum(r["x_rf"].values())),
+                 "irrigated_extension_ha": round(sum(r["e_ir"].values())),
+                 "maize_extension_ha": round(sum(r["e_m"].values())),
+                 "maize_intensified_ha": round(sum(r["x_m"].values()))})
+    for reg in g.REGIONS:
+        reg_rows.append({"variant": lab, "region": reg, "rainfed_rice_area_ha": round(S_rf[reg]),
+                         "maize_x": round(r["x_m"][reg]), "maize_e": round(r["e_m"][reg]),
+                         "rainfed_x": round(r["x_rf"][reg]), "rainfed_e": round(r["e_rf"][reg]),
+                         "irrigated_x": round(r["x_ir"][reg]), "irrigated_e": round(r["e_ir"][reg])})
+df22 = pd.DataFrame(rows); save(df22, "t22_rainfed_rice_reconstruction.csv")
+dfr = pd.DataFrame(reg_rows); save(dfr, "t22b_rainfed_reconstruction_regional.csv")
+# regional distance to the central allocation (hectares moved, summed over systems and regions)
+cen_reg = dfr[dfr.variant == variants[0][0]].set_index("region")
+cols = ["maize_x", "maize_e", "rainfed_x", "rainfed_e", "irrigated_x", "irrigated_e"]
+rows = []
+for lab, _ in variants[1:]:
+    v = dfr[dfr.variant == lab].set_index("region")
+    d = (v[cols] - cen_reg[cols]).abs().sum(axis=1)
+    rows.append({"variant": lab, "hectares_reallocated": round(d.sum() / 2), "largest_regional_change_ha": round(d.max()),
+                 "region_of_largest_change": d.idxmax()})
+save(pd.DataFrame(rows), "t22c_rainfed_reconstruction_reallocation.csv")
+
+# ---- t23 marginal values versus re-solving both stages -------------------------------------------------------
+rows = []
+cases = [("central 80/90, beta 0.5", {}), ("beta 0.75", {"beta": 0.75}), ("separate land", {"land_mode": "separate"}),
+         ("official 100/100, beta 0.5 (maize shortfall)", {"T_m": g.SND30_m, "T_r": g.SND30_r}),
+         ("80/90, beta 0.25 (maize shortfall)", {"beta": 0.25})]
+for lab, kw in cases:
+    r0 = g.solve(**kw)
+    Tm0 = kw.get("T_m", T_M); Tr0 = kw.get("T_r", T_R)
+    for crop, key in (("maize", "T_m"), ("rice", "T_r")):
+        T0 = Tm0 if crop == "maize" else Tr0
+        dT = 0.005 * T0
+        up = g.solve(**{**kw, key: T0 + dT}); dn = g.solve(**{**kw, key: T0 - dT})
+        att = abs(r0["shortfall_m_t"]) < 1 and abs(r0["shortfall_r_t"]) < 1
+        d2 = r0["dual_goal_m"] if crop == "maize" else r0["dual_goal_r"]
+        rows.append({"scenario": lab, "target_changed": crop, "targets_attained": att,
+                     "stage2_dual_fcfa_per_t": round(-d2) if att else "n/a (shortfall)",
+                     "resolved_cost_fcfa_per_t_up": round((up["total_cost_fcfa"] - r0["total_cost_fcfa"]) / dT),
+                     "resolved_cost_fcfa_per_t_down": round((r0["total_cost_fcfa"] - dn["total_cost_fcfa"]) / dT),
+                     "maize_shortfall_change_t_per_t_up": round((up["shortfall_m_t"] - r0["shortfall_m_t"]) / dT, 3),
+                     "rice_shortfall_change_t_per_t_up": round((up["shortfall_r_t"] - r0["shortfall_r_t"]) / dT, 3)})
+save(pd.DataFrame(rows), "t23_marginal_vs_resolved.csv")
+
 # ---- t16, t17 data exploitation ---------------------------------------------------------------------------
 data_analysis.main()
 print("\nDone.")
