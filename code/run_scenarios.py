@@ -105,7 +105,10 @@ save(pd.DataFrame(rows), "t07_central_allocation.csv")
 # ---- t08 base / gains / target ---------------------------------------------------------------
 rows = []
 upd = g.solve(base_shift_m=g.SHIFT_2024_m, base_shift_r=g.SHIFT_2024_r)
-for lab, r, shm, shr in [("2020 base (central)", central, 0, 0), ("base updated to 2024", upd, g.SHIFT_2024_m, g.SHIFT_2024_r)]:
+SHIFT_2026_m, SHIFT_2026_r = 2_573_000.0 - g.BASE_2020_m, 337_000.0 - g.P0_RICE_2020
+upd26 = g.solve(base_shift_m=SHIFT_2026_m, base_shift_r=SHIFT_2026_r)
+for lab, r, shm, shr in [("2020 base (central)", central, 0, 0), ("base updated to 2024", upd, g.SHIFT_2024_m, g.SHIFT_2024_r),
+                         ("base extrapolated to August 2026", upd26, SHIFT_2026_m, SHIFT_2026_r)]:
     rows.append({"calibration": lab, "maize_base_t": round(r["base_m"] + shm), "maize_gain_t": round(r["gain_m_t"]),
                  "maize_target_t": round(T_M), "rice_base_t": round(r["base_r"] + shr), "rice_gain_t": round(r["gain_r_t"]),
                  "rice_target_t": round(T_R), "budget_bn": bn(r["total_cost_fcfa"])})
@@ -345,6 +348,54 @@ for lab, kw in cases:
                      "maize_shortfall_change_t_per_t_up": round((up["shortfall_m_t"] - r0["shortfall_m_t"]) / dT, 3),
                      "rice_shortfall_change_t_per_t_up": round((up["shortfall_r_t"] - r0["shortfall_r_t"]) / dT, 3)})
 save(pd.DataFrame(rows), "t23_marginal_vs_resolved.csv")
+
+# ---- t24 counterfactual lower maize targets: does rice expansion appear? -------------------------------------
+rows = []
+for fm in (0.6, 0.7, 0.8, 0.9):
+    for fr in (0.9, 1.0):
+        r = g.solve(T_m=tm(fm), T_r=tr(fr))
+        reg_rf = ", ".join(f"{k} {round(v):,}" for k, v in r["e_rf"].items() if v > 1)
+        rows.append({"maize_target_pct": int(fm * 100), "rice_target_pct": int(fr * 100), "budget_bn": bn(r["total_cost_fcfa"]),
+                     "shortfall_maize_t": clean(r["shortfall_m_t"]), "shortfall_rice_t": clean(r["shortfall_r_t"]),
+                     "rainfed_extension_ha": round(sum(r["e_rf"].values())), "rainfed_extension_regions": reg_rf,
+                     "rainfed_intensified_ha": round(sum(r["x_rf"].values())), "maize_extension_ha": round(sum(r["e_m"].values())),
+                     "maize_intensified_ha": round(sum(r["x_m"].values()))})
+save(pd.DataFrame(rows), "t24_lower_maize_target_counterfactual.csv")
+
+# ---- t25 contradictory South-2019 maize figure (101,262 t vs 189,497 t) -----------------------------------
+def panel_effects(df_):
+    out = {}
+    ep_ = []
+    for reg, gg in df_.groupby("region"):
+        gg = gg.sort_values("year"); a, pr, yr = gg.area.values, gg["prod"].values, gg.year.values
+        for i in range(len(gg) - 1):
+            if yr[i + 1] - yr[i] == 1 and a[i + 1] > a[i] * 1.02:
+                ep_.append((reg, int(yr[i + 1]), a[i + 1] - a[i], pr[i + 1] - pr[i], pr[i] / a[i]))
+    ep_ = pd.DataFrame(ep_, columns=["region", "year", "dA", "dP", "y_old"])
+    out["episodes"] = len(ep_); out["new_land_ratio"] = round(ep_.dP.sum() / (ep_.dA * ep_.y_old).sum(), 3)
+    Pm_ = df_.pivot(index="year", columns="region", values="yield")[g.REGIONS]
+    th_ = np.nan_to_num(np.array([(Pm_.loc[t] / Pm_.loc[yrs].mean()).values for t in yrs]), nan=1.0)
+    out["index_2019_national"] = round(float((th_[2] * w_).sum() / w_.sum()), 3)
+    out["south_2019_index"] = round(float(th_[2][g.REGIONS.index("South")]), 3)
+    rr = g.solve_robust(np.maximum(0.2, th_), mode="minmax")
+    out["robust_budget_bn"] = bn(rr["total_cost_fcfa"])
+    out["south_best_yield"] = round(float(df_[df_.region == "South"]["yield"].max()), 2)
+    return out
+rows = []
+for lab, mod in [("AGRISTAT 2022 value used (101,262 t)", None), ("alternative edition value (189,497 t)", 189_497.0), ("South 2019 dropped", "drop")]:
+    d_ = dfp.copy()
+    if mod == "drop":
+        d_ = d_[~((d_.region == "South") & (d_.year == 2019))]
+    elif mod is not None:
+        m_ = (d_.region == "South") & (d_.year == 2019)
+        d_.loc[m_, "prod"] = mod; d_.loc[m_, "yield"] = mod / d_.loc[m_, "area"]
+    if mod == "drop":
+        try: eff = panel_effects(d_)
+        except Exception as e: eff = {"error": str(e)}
+    else:
+        eff = panel_effects(d_)
+    rows.append({"South_2019_treatment": lab, **eff})
+save(pd.DataFrame(rows), "t25_south_2019_sensitivity.csv")
 
 # ---- t16, t17 data exploitation ---------------------------------------------------------------------------
 data_analysis.main()
